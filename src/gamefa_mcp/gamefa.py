@@ -919,7 +919,7 @@ async def gf_related(
     if what == "similar":
         return {"slug": slug, "similar": _cards(body)}
     out = []
-    for m in re.finditer(r'<article class="post-horizontal-article">(.*?)</article>', body, flags=re.S):
+    for m in re.finditer(r'<article\b[^>]*\sclass="post-horizontal-article"[^>]*>(.*?)</article>', body, flags=re.S):
         b = m.group(1)
         href = re.search(r'href="https://gamefa\.com/(\d+)/([^"/]+)/?"', b)
         title = re.search(r'<div class="title">(.*?)</div>', b, flags=re.S)
